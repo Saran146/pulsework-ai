@@ -1,8 +1,9 @@
 import axios from "axios";
-const API_URL=${import.meta.env.VITE_API_URL}/api/students;
+
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/students`;
 
 const API = axios.create({
-    baseURL: "http://localhost:5000/api/students",
+    baseURL: API_URL,
     withCredentials: true
 });
 
@@ -14,31 +15,31 @@ export const getStudents = async () => {
 
 // Add student
 export const addStudent = async (student) => {
-    const response = await API.post("/", student,{withCredentials:true});
+    const response = await API.post("/", student);
     return response.data;
 };
 
 // Update student
-export const updateStudent = async (id, student,) => {
-    const response = await API.put(/${id}, student,{withCredentials:true});
+export const updateStudent = async (id, student) => {
+    const response = await API.put(`/${id}`, student);
     return response.data;
 };
 
 // Delete student
 export const deleteStudent = async (id) => {
-    const response = await API.delete(/${id});
+    const response = await API.delete(`/${id}`);
     return response.data;
 };
 
 // Register student
 export const registerStudent = async (student) => {
-    const response = await API.post("/register", student,{withCredentials:true});
+    const response = await API.post("/register", student);
     return response.data;
 };
 
 // Login student
 export const loginStudent = async (student) => {
-    const response = await API.post("/login", student,{withCredentials:true});
+    const response = await API.post("/login", student);
     return response.data;
 };
 
