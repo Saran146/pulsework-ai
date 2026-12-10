@@ -9,16 +9,25 @@ import aiRouter from "./route/aiRouter.js";
 
 const app = express();
 
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://pulsework-ai-lac.vercel.app"
+];
+
 // CORS configuration
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true
 }));
 
 // Read JSON data
 app.use(express.json());
-
-app.use("/api/ai",aiRouter);
 
 // Read cookies
 app.use(cookieParser());
@@ -26,13 +35,16 @@ app.use(cookieParser());
 // Security headers
 app.use(helmet());
 
+// AI API routes
+app.use("/api/ai", aiRouter);
+
 // Student API routes
 app.use("/api/students", studentRouter);
 
-app.get("/api/student",(req,res)=>{
+app.get("/api/student", (req, res) => {
     res.json({
-        "message":"student api"
-    })
+        message: "student api"
+    });
 });
 
 // Error handler

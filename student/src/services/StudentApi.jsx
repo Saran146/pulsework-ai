@@ -15,13 +15,13 @@ export const getStudents = async () => {
 
 // Add student
 export const addStudent = async (student) => {
-    const response = await API.post("/", student);
+    const response = await API.post("/", student,{withCredentials: true});
     return response.data;
 };
 
 // Update student
 export const updateStudent = async (id, student) => {
-    const response = await API.put(`/${id}`, student);
+    const response = await API.put(`/${id}`, student,{withCredentials: true});
     return response.data;
 };
 
@@ -33,13 +33,13 @@ export const deleteStudent = async (id) => {
 
 // Register student
 export const registerStudent = async (student) => {
-    const response = await API.post("/register", student);
+    const response = await API.post("/register", student,{withCredentials: true});
     return response.data;
 };
 
 // Login student
 export const loginStudent = async (student) => {
-    const response = await API.post("/login", student);
+    const response = await API.post("/login", student,{withCredentials: true});
     return response.data;
 };
 
