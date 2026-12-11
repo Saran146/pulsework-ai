@@ -1,0 +1,38 @@
+name: pulseWork AI CI
+
+on:
+  push:
+     branches:
+        - main
+  pull_request:
+    branches:
+       - main
+
+jobs:
+  frontend-build:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+
+    defaults:
+    run:
+       working-directory: student
+
+    steps:
+      name: Get project code
+      uses: action/checkout@v4
+
+      name: Setup Node.js
+      uses: action/setup-node@v4
+      with:
+        node-version: 24
+        cache: npm
+        cache-dependency-path: student/package-lock.json
+
+      name: Install frontend packages
+      run: npm ci
+      env:
+        VITE_API_URL: https://pulsework-ai-cw7i.onrender.com
+        VITE_SOCKET_URL: https://pulsework-ai-cw7i.onrender.com
+
+
+        
