@@ -69,7 +69,7 @@ test("put student", async () => {
 
         //update student
         const respons=await request(app)
-        .put(/api/students/$ {studentId})
+        .put(`/api/students/${studentId}`)
         .send(updatedStudent)
 
     expect(respons.statusCode).toBe(200);
