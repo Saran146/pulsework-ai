@@ -1,28 +1,50 @@
+
 import mongoose from "mongoose";
+import dotenv from "dotenv";
 
-// Connect to MongoDB test database
+dotenv.config();
+
+// Connect to test database
 export const connectTestDB = async () => {
+  try {
+    const testURI = process.env.MONGO_URI;
 
-  const mongoURI = process.env.MONGO_URI;
+    if (!testURI) {
+      throw new Error("MONGO_URI is missing in .env file");
+    }
 
-  if (!mongoURI) {
-    throw new Error("MONGO_URI is missing");
+    await mongoose.connect(testURI);
+
+    console.log("Test database connected");
+  } catch (error) {
+    console.error("Test database connection failed:", error);
+    throw error;
   }
-
-  await mongoose.connect(mongoURI, {
-    serverSelectionTimeoutMS: 10000
-  });
-
-  console.log("Test database connected");
 };
 
 // Clear test data before each test
 export const clearTestDB = async () => {
-  await mongoose.connection.dropDatabase();
+  try {
+    const collections = mongoose.connection.collections;
+
+    for (const key in collections) {
+      await collections[key].deleteMany({});
+    }
+
+    console.log("Test data cleared");
+  } catch (error) {
+    console.error("Failed to clear test data:", error);
+    throw error;
+  }
 };
 
 // Disconnect after all tests
 export const closeTestDB = async () => {
-  await mongoose.disconnect();
-  console.log("Test database disconnected");
-}
+  try {
+    await mongoose.connection.close();
+    console.log("Test database disconnected");
+  } catch (error) {
+    console.error("Database disconnect failed:", error);
+    throw error;
+  }
+};
